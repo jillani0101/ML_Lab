@@ -25,12 +25,13 @@ Set `PORT` to use a different local port.
 
 ## Deploy
 
-This is a WSGI application. On a Python web-service host such as Render, set
-the root directory to `chess-bot`, the build command to
-`python -m pip install -r requirements.txt`, and the start command to
-`gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 2 --timeout 45`.
-The included `Procfile` also defines the production command for hosts that
-support it. The health endpoint is `/health`.
+Import `jillani0101/ML_Lab` into Vercel and set the Root Directory to
+`chess-bot`. Vercel detects the Flask application in `app.py` and installs
+the dependencies from `requirements.txt`. The included `vercel.json`
+bundles the model and interface assets. No custom start command is needed.
+The health endpoint is `/health`.
+
+For another WSGI host, the included `Procfile` provides a Gunicorn command.
 
 ## Model and evaluation
 
