@@ -1,8 +1,11 @@
 import io
 import json
 import unittest
+from unittest.mock import patch
 from wsgiref.util import setup_testing_defaults
 
+import chess
+from chess_wsgi import SEARCH_CONFIG
 from app import app
 
 
@@ -23,6 +26,16 @@ def call(path, payload=None):
 
 
 class AppTests(unittest.TestCase):
+    def test_search_depth_is_fixed_on_server(self):
+        with patch("chess_wsgi.choose_move", return_value=(
+            chess.Move.from_uci("e7e5"), {"depth": 3, "nodes": 1}
+        )) as search:
+            res = call("/api/turn", {"moves": [], "human": "white",
+                                      "mode": "deep", "move": "e2e4"})
+        self.assertEqual(res["status"], "200 OK")
+        self.assertEqual(SEARCH_CONFIG.depth, 3)
+        self.assertEqual(search.call_args.args[2], SEARCH_CONFIG)
+
     def test_home_and_health(self):
         self.assertEqual(call("/")["status"], "200 OK")
         self.assertIn(b"Chess Studio", call("/")["body"])

@@ -30,7 +30,7 @@ async function request(path, payload) {
 function setBusy(value) {
   busy = value;
   $("busy").hidden = !value;
-  for (const id of ["side", "mode", "new-game", "undo"]) $(id).disabled = value;
+  for (const id of ["side", "new-game", "undo"]) $(id).disabled = value;
 }
 function error(message) {
   $("error").textContent = message || "";
@@ -98,7 +98,7 @@ async function turn(move) {
   if (busy) return;
   error(""); setBusy(true); selected = null; render();
   try {
-    game = await request("/api/turn", {moves:game ? game.moves : [], human, mode:$("mode").value, ...(move ? {move} : {})});
+    game = await request("/api/turn", {moves:game ? game.moves : [], human, ...(move ? {move} : {})});
   } catch (e) { error(e.message); }
   finally { setBusy(false); render(); }
 }
@@ -128,7 +128,7 @@ async function newGame() {
   human = $("side").value; selected = null; game = null; error("");
   setBusy(true);
   try {
-    game = await request("/api/state", {moves:[], human, mode:$("mode").value});
+    game = await request("/api/state", {moves:[], human});
   } catch (e) { error(e.message); }
   finally { setBusy(false); render(); }
   if (game && human === "black") await turn();
@@ -140,7 +140,7 @@ async function undo() {
   moves.pop();
   while (moves.length && (moves.length % 2 === 0 ? "white" : "black") !== human) moves.pop();
   setBusy(true); error(""); selected = null;
-  try { game = await request("/api/state", {moves, human, mode:$("mode").value}); }
+  try { game = await request("/api/state", {moves, human}); }
   catch (e) { error(e.message); }
   finally { setBusy(false); render(); }
 }

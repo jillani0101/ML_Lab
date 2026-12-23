@@ -29,12 +29,6 @@
       <div class="settings">
         <label for="side">Play as</label>
         <select id="side"><option value="white">White</option><option value="black">Black</option></select>
-        <label for="mode">Bot mode</label>
-        <select id="mode">
-          <option value="style">Neural model</option>
-          <option value="limited" selected>Limited search · 3 plies</option>
-          <option value="deep">Deeper search · 4 plies</option>
-        </select>
         <div class="actions">
           <button id="new-game" class="primary" type="button">New game</button>
           <button id="undo" class="secondary" type="button">Undo turn</button>
@@ -46,7 +40,7 @@
           <tbody id="history"></tbody></table>
         <p id="empty-history" class="empty">Your moves will appear here.</p>
       </div>
-      <div class="model-note"><strong>About the bot</strong><p>A neural move predictor trained on combined chess games. Search modes look ahead using a small position evaluator.</p></div>
+      <div class="model-note"><strong>About the bot</strong><p>A neural move predictor trained on combined chess games, with a limited lookahead to assess positions.</p></div>
       <p id="error" class="error" role="alert" hidden></p>
     </aside>
   </main>

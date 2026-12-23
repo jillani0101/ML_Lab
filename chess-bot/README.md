@@ -1,7 +1,7 @@
 # Chess Studio
 
 A responsive chess playground for the unified neural move predictor. Play as
-White or Black, choose neural-only or limited-search play, undo a turn, and
+White or Black, undo a turn, and
 review the move history. All moves are checked by python-chess.
 
 ## Run locally
@@ -37,7 +37,7 @@ For another WSGI host, the included `Procfile` provides a Gunicorn command.
 
 The bundled model was trained on the unified dataset with equal weight per
 position. The model scores legal moves using a 48-unit hidden layer and
-automatically computed chess features. Search modes use a bounded minimax
+automatically computed chess features. The bot uses a three-ply bounded minimax
 lookahead with a simple position evaluator and the model's move ordering.
 Search is an approximation and has no measured chess rating.
 

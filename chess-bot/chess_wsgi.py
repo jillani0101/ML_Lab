@@ -11,7 +11,6 @@ import chess
 
 from chess_concepts import NAMES
 from limited_search import SearchConfig, choose_move
-from neural_chess import predict_board
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
@@ -20,12 +19,8 @@ with gzip.open(ROOT / "model" / "model.json.gz", "rt", encoding="utf-8") as f:
 if MODEL["concept_names"] != NAMES:
     raise ValueError("Model features do not match the application.")
 
-MODES = {
-    "limited": SearchConfig(depth=3, own_moves=3, opponent_moves=2,
-                            seconds=1.5, max_nodes=80),
-    "deep": SearchConfig(depth=4, own_moves=4, opponent_moves=3,
-                         seconds=3.0, max_nodes=300),
-}
+SEARCH_CONFIG = SearchConfig(depth=3, own_moves=3, opponent_moves=2,
+                             seconds=2.5, max_nodes=80)
 ASSETS = {"/": "index.html", "/static/style.css": "style.css",
           "/static/app.js": "app.js"}
 
@@ -87,11 +82,8 @@ def state(board, history, human, bot_info=None):
     }
 
 
-def bot_move(board, mode):
-    if mode == "style":
-        moves, scores = predict_board(board, MODEL)
-        return moves[max(range(len(scores)), key=scores.__getitem__)], {"depth": 0}
-    return choose_move(board, MODEL, MODES[mode])
+def bot_move(board):
+    return choose_move(board, MODEL, SEARCH_CONFIG)
 
 
 def app(environ, start_response):
@@ -113,8 +105,7 @@ def app(environ, start_response):
         if not isinstance(payload, dict):
             raise ValueError("Invalid request.")
         side = payload.get("human", "white")
-        mode = payload.get("mode", "limited")
-        if side not in ("white", "black") or mode not in ("style", "limited", "deep"):
+        if side not in ("white", "black"):
             raise ValueError("Invalid game settings.")
         human = side == "white"
         board, history = reconstruct(payload.get("moves", []))
@@ -133,7 +124,7 @@ def app(environ, start_response):
             elif board.turn == human:
                 raise ValueError("Choose a move first.")
             if not board.is_game_over(claim_draw=True) and board.turn != human:
-                move, info = bot_move(board, mode)
+                move, info = bot_move(board)
                 info = {"move": add_move(board, history, move),
                         "depth": info["depth"], "nodes": info.get("nodes", 0)}
         return json_response(start_response, "200 OK", state(board, history, human, info))
