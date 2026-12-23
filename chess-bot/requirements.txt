@@ -1,0 +1,2 @@
+python-chess==1.999
+gunicorn==23.0.0; platform_system != "Windows"
