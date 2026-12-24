@@ -59,6 +59,17 @@ h3 { margin: 0; font-size: 16px; }
   padding: 10px; border: 1px solid #496052; border-radius: 15px;
   background: #293c34; box-shadow: 0 20px 55px #07110d66, 0 2px 6px #07110d66;
 }
+.opponent-bar {
+  display: flex; align-items: center; gap: 9px; min-height: 48px;
+  padding: 0 8px 10px; color: var(--text);
+}
+.opponent-avatar {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 8px; background: #385348; color: #e3edce;
+  font: 25px/1 Georgia, serif;
+}
+.opponent-name { font-size: 15px; font-weight: 750; }
+.opponent-flag { font-size: 20px; line-height: 1; }
 .board {
   display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
   grid-template-rows: repeat(8, minmax(0, 1fr)); aspect-ratio: 1;

@@ -21,7 +21,14 @@
         <div><p class="eyebrow">PLAYGROUND</p><h1>Play the chess bot</h1></div>
         <span id="turn-badge" class="turn-badge">White to move</span>
       </div>
-      <div class="board-frame"><div id="board" class="board" role="group" aria-label="Chessboard"></div></div>
+      <div class="board-frame">
+        <div class="opponent-bar" aria-label="Playing against Pakistani Bot, Pakistan">
+          <span class="opponent-avatar" aria-hidden="true">♟</span>
+          <span class="opponent-name">Pakistani Bot</span>
+          <span class="opponent-flag" role="img" aria-label="Pakistan flag">🇵🇰</span>
+        </div>
+        <div id="board" class="board" role="group" aria-label="Chessboard"></div>
+      </div>
       <div class="board-caption"><span id="hint">Select a piece to see its legal moves.</span><span id="busy" hidden>Thinking…</span></div>
     </section>
     <aside class="panel">
