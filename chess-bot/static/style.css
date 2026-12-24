@@ -69,7 +69,23 @@ h3 { margin: 0; font-size: 16px; }
   font: 25px/1 Georgia, serif;
 }
 .opponent-name { font-size: 15px; font-weight: 750; }
-.opponent-flag { font-size: 20px; line-height: 1; }
+.pakistan-flag {
+  position: relative; display: inline-block; width: 34px; height: 23px;
+  overflow: hidden; border: 1px solid #658c73; border-radius: 3px;
+  background: linear-gradient(to right, #fff 0 25%, #01411c 25% 100%);
+}
+.flag-crescent, .flag-crescent::after {
+  position: absolute; width: 11px; height: 11px; border-radius: 50%;
+}
+.flag-crescent { left: 17px; top: 5px; background: #fff; }
+.flag-crescent::after {
+  content: ""; left: 4px; top: -2px; background: #01411c;
+}
+.flag-star {
+  position: absolute; left: 24px; top: 3px; color: #fff;
+  font-size: 8px; line-height: 1;
+}
+.flag-star::before { content: "★"; }
 .board {
   display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
   grid-template-rows: repeat(8, minmax(0, 1fr)); aspect-ratio: 1;
