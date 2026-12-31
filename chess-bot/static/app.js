@@ -133,6 +133,8 @@ function onSquare(square) {
 }
 async function newGame() {
   if (busy) return;
+  $("chat-log").innerHTML = '<p class="empty">Ask the board anything.</p>';
+  $("board-message").textContent = "Make your move. I am watching the board.";
   human = $("side").value; selected = null; game = null; error("");
   setBusy(true);
   try {
