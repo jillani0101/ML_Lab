@@ -99,7 +99,8 @@ async function turn(move) {
   error(""); setBusy(true); selected = null; render();
   try {
     game = await request("/api/turn", {moves:game ? game.moves : [], human, ...(move ? {move} : {})});
-    if (game.bot_info && game.bot_info.move) await boardMessage(`I played ${game.bot_info.move}. Your turn. Find a better reply.`);
+    if (game.bot_info && game.bot_info.move) await boardMessage(`Move played: ${game.bot_info.move}`);
+    else if (move) await boardMessage(`Move played: ${move}`);
   } catch (e) { error(e.message); }
   finally { setBusy(false); render(); }
 }

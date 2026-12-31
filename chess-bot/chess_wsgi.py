@@ -27,6 +27,15 @@ ASSETS = {"/": "index.html", "/static/style.css": "style.css",
 def crash_talk(message, board, history):
     text = message.strip().lower()
     move_count = len(board.move_stack)
+    if text.startswith("move played:"):
+        played = message.split(":", 1)[1].strip()
+        lines = [
+            f"{played}? Bold choice. Your pieces are now filing a complaint against your strategy.",
+            f"You played {played}. I expected a plan, but the board received a plot twist.",
+            f"{played} is on the board. Confidence: impressive. Position: still needs work.",
+            f"Nice click on {played}. Now show me the part where that becomes a winning idea.",
+        ]
+        return lines[move_count % len(lines)]
     if any(word in text for word in ("best", "move", "chess")):
         return f"Move {move_count + 1} is on the board. I can see the position, but you still have to find the move that makes the pieces behave."
     if any(word in text for word in ("magnus", "carlsen", "crush", "crash")):
