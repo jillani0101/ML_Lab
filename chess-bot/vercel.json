@@ -1,7 +1,17 @@
 {
-  "functions": {
-    "app.py": {
-      "includeFiles": "{static/**,model/**}"
+  "services": {
+    "web": {
+      "root": ".",
+      "entrypoint": "app.py"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "type": "service",
+        "service": "web"
+      }
+    }
+  ]
 }
