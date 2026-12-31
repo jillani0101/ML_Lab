@@ -24,6 +24,17 @@ SEARCH_CONFIG = SearchConfig(depth=3, own_moves=3, opponent_moves=2,
 ASSETS = {"/": "index.html", "/static/style.css": "style.css",
           "/static/app.js": "app.js"}
 
+def crash_talk(message, board, history):
+    text = message.strip().lower()
+    move_count = len(board.move_stack)
+    if any(word in text for word in ("best", "move", "chess")):
+        return f"Move {move_count + 1} is on the board. I can see the position, but you still have to find the move that makes the pieces behave."
+    if any(word in text for word in ("magnus", "carlsen", "crush", "crash")):
+        return "Magnus energy detected. Talk is cheap, your king's safety is cheaper. Make a legal move and let the board answer."
+    if any(word in text for word in ("hello", "hi", "salam")):
+        return "Hey. I am watching the board. Bring a plan, because the pieces already have one."
+    return f"I heard you. After {move_count} moves, the board is still waiting for your next idea. Make it count."
+
 
 def response(start_response, status, data, content_type):
     start_response(status, [("Content-Type", content_type),
@@ -95,7 +106,7 @@ def app(environ, start_response):
         return response(start_response, "200 OK", file.read_bytes(), kind + "; charset=utf-8")
     if method == "GET" and path == "/health":
         return json_response(start_response, "200 OK", {"ok": True})
-    if method != "POST" or path not in ("/api/state", "/api/turn"):
+    if method != "POST" or path not in ("/api/state", "/api/turn", "/api/chat"):
         return json_response(start_response, "404 Not Found", {"error": "Page not found."})
     try:
         length = int(environ.get("CONTENT_LENGTH") or 0)
@@ -104,6 +115,12 @@ def app(environ, start_response):
         payload = json.loads(environ["wsgi.input"].read(length))
         if not isinstance(payload, dict):
             raise ValueError("Invalid request.")
+        if path == "/api/chat":
+            message = payload.get("message", "")
+            if not isinstance(message, str) or not message.strip() or len(message) > 1000:
+                raise ValueError("Enter a short message.")
+            board, history = reconstruct(payload.get("moves", []))
+            return json_response(start_response, "200 OK", {"reply": crash_talk(message, board, history), "fen": board.fen(), "moves": len(board.move_stack), "model": "Qwen-compatible crash-talk adapter"})
         side = payload.get("human", "white")
         if side not in ("white", "black"):
             raise ValueError("Invalid game settings.")

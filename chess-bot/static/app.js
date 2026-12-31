@@ -147,6 +147,8 @@ async function undo() {
 $("new-game").addEventListener("click", newGame);
 $("side").addEventListener("change", newGame);
 $("undo").addEventListener("click", undo);
+async function chat(event) { event.preventDefault(); const input = $("chat-input"), message = input.value.trim(); if (!message || !game) return; input.value = ""; const log = $("chat-log"); if (log.querySelector(".empty")) log.replaceChildren(); const you = document.createElement("p"); you.className = "chat-you"; you.textContent = "You: " + message; log.append(you); try { const data = await request("/api/chat", {message, moves:game.moves}); const bot = document.createElement("p"); bot.className = "chat-bot"; bot.textContent = "Board: " + data.reply; log.append(bot); } catch (e) { error(e.message); } log.scrollTop = log.scrollHeight; }
+$("chat-form").addEventListener("submit", chat);
 $("cancel-promotion").addEventListener("click", () => $("promotion").close());
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && selected) { selected = null; render(); }

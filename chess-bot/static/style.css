@@ -175,3 +175,11 @@ dialog p { color: var(--muted); margin: 8px 0 14px; }
   .turn-badge { font-size: 10px; padding: 5px 8px; }
   .square.capture::after { border-width: 3px; }
 }
+.chat-box { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.chat-log { max-height: 150px; overflow: auto; background: var(--surface-soft); border-radius: 10px; padding: .65rem .75rem; font-size: .82rem; }
+.chat-log p { margin: 0 0 .55rem; line-height: 1.35; }
+.chat-log p:last-child { margin-bottom: 0; }
+.chat-you { color: var(--muted); }
+.chat-bot { color: var(--ink); }
+.chat-form { display: flex; gap: .4rem; margin-top: .5rem; }
+.chat-form input { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: .55rem .65rem; font: inherit; }
