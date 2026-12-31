@@ -104,7 +104,12 @@ async function turn(move) {
   } catch (e) { error(e.message); }
   finally { setBusy(false); render(); }
 }
-async function boardMessage(message) { const bubble = $("board-message"); try { const data = await request("/api/chat", {message, moves:game ? game.moves : []}); bubble.textContent = data.reply; } catch (e) { bubble.textContent = message; } }
+async function boardMessage(message) { const bubble = $("board-message"); try { bubble.textContent = await localQwen(message); } catch (e) { try { const data = await request("/api/chat", {message, moves:game ? game.moves : []}); bubble.textContent = data.reply; } catch (_) { bubble.textContent = message; } } }
+async function localQwen(message) {
+  const response = await fetch("http://127.0.0.1:8080/v1/chat/completions", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({messages:[{role:"system",content:"You are a witty, respectful chess commentator. Reply in one or two short sentences."},{role:"user",content:message}],max_tokens:100,temperature:0.8})});
+  if (!response.ok) throw new Error("Local Qwen is unavailable");
+  const data = await response.json(); return data.choices[0].message.content.trim();
+}
 function onSquare(square) {
   if (busy || !game || game.result || game.turn !== human) return;
   const choices = game.legal.filter((m) => m.slice(0,2) === selected && m.slice(2,4) === square);
@@ -150,7 +155,7 @@ async function undo() {
 $("new-game").addEventListener("click", newGame);
 $("side").addEventListener("change", newGame);
 $("undo").addEventListener("click", undo);
-async function chat(event) { event.preventDefault(); const input = $("chat-input"), message = input.value.trim(); if (!message || !game) return; input.value = ""; const log = $("chat-log"); if (log.querySelector(".empty")) log.replaceChildren(); const you = document.createElement("p"); you.className = "chat-you"; you.textContent = "You: " + message; log.append(you); try { const data = await request("/api/chat", {message, moves:game.moves}); const bot = document.createElement("p"); bot.className = "chat-bot"; bot.textContent = "Board: " + data.reply; log.append(bot); $("board-message").textContent = data.reply; } catch (e) { error(e.message); } log.scrollTop = log.scrollHeight; }
+async function chat(event) { event.preventDefault(); const input = $("chat-input"), message = input.value.trim(); if (!message || !game) return; input.value = ""; const log = $("chat-log"); if (log.querySelector(".empty")) log.replaceChildren(); const you = document.createElement("p"); you.className = "chat-you"; you.textContent = "You: " + message; log.append(you); try { let reply; try { reply = await localQwen(message + "\nCurrent moves: " + game.moves.join(" ")); } catch (_) { reply = (await request("/api/chat", {message, moves:game.moves})).reply; } const bot = document.createElement("p"); bot.className = "chat-bot"; bot.textContent = "Board: " + reply; log.append(bot); $("board-message").textContent = reply; } catch (e) { error(e.message); } log.scrollTop = log.scrollHeight; }
 $("chat-form").addEventListener("submit", chat);
 $("cancel-promotion").addEventListener("click", () => $("promotion").close());
 document.addEventListener("keydown", (event) => {
