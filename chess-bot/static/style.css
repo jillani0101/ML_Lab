@@ -176,6 +176,7 @@ dialog p { color: var(--muted); margin: 8px 0 14px; }
   .square.capture::after { border-width: 3px; }
 }
 .chat-box { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.board-message { margin: .65rem 0 .8rem; padding: .7rem .85rem; border-radius: 12px; background: #e5f3e7; color: #173b2b; font-size: .9rem; line-height: 1.35; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
 .chat-log { max-height: 150px; overflow: auto; background: var(--surface-soft); border-radius: 10px; padding: .65rem .75rem; font-size: .82rem; }
 .chat-log p { margin: 0 0 .55rem; line-height: 1.35; }
 .chat-log p:last-child { margin-bottom: 0; }
