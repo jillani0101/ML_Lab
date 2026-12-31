@@ -4,6 +4,20 @@ A responsive chess playground for the unified neural move predictor. Play as
 White or Black, undo a turn, and
 review the move history. All moves are checked by python-chess.
 
+## Live demo
+
+Open the deployed Chess Studio at [chess-bot-phi.vercel.app](https://chess-bot-phi.vercel.app). The site includes the chessboard, move history, board messages, and Basic Chatting.
+
+## Qwen local LLM integration
+
+The chat integration supports the downloaded Qwen3-VL GGUF model through a local llama.cpp OpenAI-compatible server. Start it with:
+
+```powershell
+& "E:\Debating-AI\bin\llama-server.exe" -m "E:\Debating-AI\models\Qwen3-VL-8B-Instruct-Q4_K_M.gguf" --host 127.0.0.1 --port 8080 -c 2048
+```
+
+Open the same interface locally at `http://127.0.0.1:8000`. With both local services running, the browser sends chat prompts and move context to Qwen at `http://127.0.0.1:8080/v1/chat/completions`. Local mode works without internet after the dependencies and model have been downloaded.
+
 ## Run locally
 
 From this directory:
